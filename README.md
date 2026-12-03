@@ -156,10 +156,6 @@ Issues and pull requests are welcome. Please run `ruff check .` and `pytest` bef
 
 ## TMDB attribution
 
-<!-- Add the official TMDB logo from https://www.themoviedb.org/about/logos-attribution as docs/tmdb-logo.svg, then uncomment:
-<a href="https://www.themoviedb.org/"><img src="docs/tmdb-logo.svg" width="120" alt="The Movie Database (TMDB)"></a>
--->
-
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## License
