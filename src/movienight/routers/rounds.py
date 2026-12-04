@@ -4,10 +4,10 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_active_round, get_current_admin, get_current_user, has_round_access
-from app.models import Movie, Round, RoundStatus, Vote
-from app.schemas import DeadlineUpdate, RoundCreate, RoundRename, RoundResponse
+from movienight.database import get_db
+from movienight.dependencies import get_active_round, get_current_admin, get_current_user, has_round_access
+from movienight.models import Movie, Round, RoundStatus, Vote
+from movienight.schemas import DeadlineUpdate, RoundCreate, RoundRename, RoundResponse
 
 router = APIRouter(prefix="/rounds", tags=["rounds"])
 

@@ -4,11 +4,11 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_current_admin
-from app.models import Comment, InviteToken, Movie, Round, RoundGuest, User, Vote
-from app.auth import hash_password
-from app.schemas import (
+from movienight.database import get_db
+from movienight.dependencies import get_current_admin
+from movienight.models import Comment, InviteToken, Movie, Round, RoundGuest, User, Vote
+from movienight.auth import hash_password
+from movienight.schemas import (
     InviteLabelUpdate,
     InviteTokenCreate,
     InviteTokenResponse,

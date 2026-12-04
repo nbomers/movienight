@@ -3,7 +3,7 @@ from collections import deque
 
 from fastapi import HTTPException, Request, status
 
-from app.config import settings
+from movienight.config import settings
 
 
 class SlidingWindowLimiter:

@@ -1,0 +1,26 @@
+services:
+  movienight:
+    build: .
+    # Once published to GHCR, you can pull the prebuilt image instead of building:
+    # image: ghcr.io/nbomers/movienight:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Store the SQLite database in the persistent Docker volume.
+      DATABASE_URL: sqlite:////data/movienight.db
+      # Trust X-Forwarded-For from your reverse proxy (adjust to your proxy IP/CIDR).
+      FORWARDED_ALLOW_IPS: "127.0.0.1"
+    ports:
+      # Bound to localhost so only your reverse proxy (Caddy / Cloudflare Tunnel) reaches it.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - movienight_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  movienight_data:

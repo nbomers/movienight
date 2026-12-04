@@ -6,8 +6,8 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from pydantic import BaseModel
 
-from app.config import settings
-from app.dependencies import get_round_access
+from movienight.config import settings
+from movienight.dependencies import get_round_access
 
 router = APIRouter(prefix="/tmdb", tags=["tmdb"])
 

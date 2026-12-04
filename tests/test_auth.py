@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
 
-from app.auth import create_access_token
-from app.database import SessionLocal
-from app.models import User
+from movienight.auth import create_access_token
+from movienight.database import SessionLocal
+from movienight.models import User
 
 from .conftest import auth, make_user
 

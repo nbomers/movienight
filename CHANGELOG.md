@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- Packaged as `movienight-app` for PyPI (`src/movienight/` layout with bundled frontend assets) and a `movienight` CLI (`serve`, `demo`, `seed-demo`, `--version`).
+- Hardened `Dockerfile` (non-root user, healthcheck, `/data` volume), `docker-compose.yml`, and `.dockerignore`.
+- Release workflow (`.github/workflows/release.yml`) for PyPI Trusted Publishing and GHCR container images.
+
+### Upgrade notes
+- Existing systemd deployments should update `ExecStart` from `uvicorn app.main:app ...` to `movienight serve ...` (or `uvicorn movienight.main:app ...`) after installing the package (`pip install -e .`). Existing `.env` files and SQLite databases remain compatible.
+
 ## [1.0.0] - 2026-10-10
 
 A complete overhaul of security, backend and design.

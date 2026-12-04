@@ -16,11 +16,11 @@ os.environ.update(
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.auth import hash_password, token_for_user  # noqa: E402
-from app.database import Base, SessionLocal, engine  # noqa: E402
-from app.main import app  # noqa: E402
-from app.models import Round, RoundGuest, User  # noqa: E402
-from app.rate_limit import auth_limiter  # noqa: E402
+from movienight.auth import hash_password, token_for_user  # noqa: E402
+from movienight.database import Base, SessionLocal, engine  # noqa: E402
+from movienight.main import app  # noqa: E402
+from movienight.models import Round, RoundGuest, User  # noqa: E402
+from movienight.rate_limit import auth_limiter  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

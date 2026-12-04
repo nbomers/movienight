@@ -4,7 +4,7 @@ from typing import Any
 import bcrypt
 import jwt
 
-from app.config import settings
+from movienight.config import settings
 
 # bcrypt only looks at the first 72 bytes. Truncating explicitly keeps hashes
 # created by the previous passlib-based implementation verifiable.
