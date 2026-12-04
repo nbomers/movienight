@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-from app.config import settings
+from movienight.config import settings
 
 _is_sqlite = settings.DATABASE_URL.startswith("sqlite")
 

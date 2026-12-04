@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload, selectinload
 
-from app.config import settings
-from app.database import get_db
-from app.dependencies import get_active_round, get_current_user, get_round_access, has_round_access
-from app.models import Comment, Movie, Round, RoundStatus, Vote, VoteType
-from app.routers.votes import has_used_superlike
-from app.schemas import AppConfig, MovieCreate, MovieResponse, WatchedEntry
+from movienight.config import settings
+from movienight.database import get_db
+from movienight.dependencies import get_active_round, get_current_user, get_round_access, has_round_access
+from movienight.models import Comment, Movie, Round, RoundStatus, Vote, VoteType
+from movienight.routers.votes import has_used_superlike
+from movienight.schemas import AppConfig, MovieCreate, MovieResponse, WatchedEntry
 
 router = APIRouter(prefix="/movies", tags=["movies"])
 

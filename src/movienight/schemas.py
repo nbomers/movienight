@@ -3,7 +3,7 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, Field
 
-from app.models import InviteType, RoundStatus, VoteType
+from movienight.models import InviteType, RoundStatus, VoteType
 
 
 def _assume_utc(value: datetime) -> datetime:

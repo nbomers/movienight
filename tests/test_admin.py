@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from app.database import SessionLocal
-from app.models import InviteToken, Movie
+from movienight.database import SessionLocal
+from movienight.models import InviteToken, Movie
 
 from .conftest import auth, make_user
 

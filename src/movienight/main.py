@@ -8,14 +8,14 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request as StarletteRequest
 
-from app.auth import hash_password
-from app.config import settings
-from app import migrations
-from app.database import Base, SessionLocal, engine
-from app.models import User
-from app.routers import admin, auth, comments, movies, round_guests, rounds, tmdb, votes
+from movienight import __version__, migrations
+from movienight.auth import hash_password
+from movienight.config import settings
+from movienight.database import Base, SessionLocal, engine
+from movienight.models import User
+from movienight.routers import admin, auth, comments, movies, round_guests, rounds, tmdb, votes
 
-FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
+FRONTEND_DIR = Path(__file__).parent / "frontend"
 
 
 @asynccontextmanager
@@ -48,7 +48,7 @@ def _ensure_admin_exists():
         db.close()
 
 
-app = FastAPI(title="movienight API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="movienight API", version=__version__, lifespan=lifespan)
 
 if settings.CORS_ORIGINS:
     # Auth uses a bearer header, not cookies, so credentials are not needed.

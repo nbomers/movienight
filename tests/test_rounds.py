@@ -3,8 +3,8 @@ from zoneinfo import ZoneInfo
 
 from fastapi.testclient import TestClient
 
-from app.database import SessionLocal
-from app.models import Movie, Round
+from movienight.database import SessionLocal
+from movienight.models import Movie, Round
 
 from .conftest import auth, invite_guest, make_user
 

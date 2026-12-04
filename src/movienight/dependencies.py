@@ -2,9 +2,9 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.auth import decode_access_token
-from app.database import get_db
-from app.models import Round, RoundGuest, RoundStatus, User
+from movienight.auth import decode_access_token
+from movienight.database import get_db
+from movienight.models import Round, RoundGuest, RoundStatus, User
 
 # auto_error=False: a missing header is answered with 401 below instead of
 # FastAPI's default 403, so the frontend can treat both cases the same.

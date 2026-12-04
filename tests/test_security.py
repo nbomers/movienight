@@ -1,11 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import main
-from app.auth import hash_password, verify_password
-from app.config import settings
-from app.database import SessionLocal
-from app.models import User
+from movienight import main
+from movienight.auth import hash_password, verify_password
+from movienight.config import settings
+from movienight.database import SessionLocal
+from movienight.models import User
 
 from .conftest import auth, make_user
 
@@ -113,7 +113,7 @@ def test_no_cors_by_default(client: TestClient) -> None:
 
 
 def test_rate_limiter_forgets_idle_keys_and_stays_bounded(monkeypatch: pytest.MonkeyPatch) -> None:
-    from app.rate_limit import SlidingWindowLimiter
+    from movienight.rate_limit import SlidingWindowLimiter
 
     limiter = SlidingWindowLimiter()
     monkeypatch.setattr(SlidingWindowLimiter, "MAX_KEYS", 5)
@@ -136,9 +136,7 @@ def test_security_headers(client: TestClient) -> None:
 def test_frontend_has_no_inline_scripts() -> None:
     # The CSP forbids inline scripts; this keeps them from coming back.
     import re
-    from pathlib import Path
-
-    frontend = Path(__file__).parent.parent / "frontend"
+    frontend = main.FRONTEND_DIR
     for page in frontend.glob("*.html"):
         html = page.read_text(encoding="utf-8")
         for tag in re.findall(r"<script\b[^>]*>", html):

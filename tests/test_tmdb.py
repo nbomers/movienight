@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.config import settings
-from app.routers import tmdb
+from movienight.config import settings
+from movienight.routers import tmdb
 
 from .conftest import auth, make_user
 

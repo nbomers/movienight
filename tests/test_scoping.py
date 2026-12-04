@@ -2,8 +2,8 @@ from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 
-from app.database import SessionLocal
-from app.models import Movie
+from movienight.database import SessionLocal
+from movienight.models import Movie
 
 from .conftest import auth, invite_guest, make_user
 

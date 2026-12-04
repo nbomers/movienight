@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_active_round, get_round_access
-from app.models import Comment, Movie, User
-from app.schemas import CommentCreate, CommentResponse
+from movienight.database import get_db
+from movienight.dependencies import get_active_round, get_round_access
+from movienight.models import Comment, Movie, User
+from movienight.schemas import CommentCreate, CommentResponse
 
 router = APIRouter(prefix="/movies", tags=["comments"])
 

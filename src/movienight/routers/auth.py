@@ -5,12 +5,12 @@ from sqlalchemy import func, or_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import burn_password_check, hash_password, token_for_user, verify_password
-from app.database import get_db
-from app.dependencies import get_active_round, get_current_user
-from app.models import InviteToken, InviteType, RoundGuest, User
-from app.rate_limit import auth_limiter, client_key
-from app.schemas import LoginRequest, PasswordChange, RegisterRequest, TokenResponse, UserResponse
+from movienight.auth import burn_password_check, hash_password, token_for_user, verify_password
+from movienight.database import get_db
+from movienight.dependencies import get_active_round, get_current_user
+from movienight.models import InviteToken, InviteType, RoundGuest, User
+from movienight.rate_limit import auth_limiter, client_key
+from movienight.schemas import LoginRequest, PasswordChange, RegisterRequest, TokenResponse, UserResponse
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

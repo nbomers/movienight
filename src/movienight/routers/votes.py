@@ -2,10 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.dependencies import get_round_access
-from app.models import Movie, Round, RoundStatus, Vote, VoteType
-from app.schemas import VoteRequest, VoteResponse
+from movienight.database import get_db
+from movienight.dependencies import get_round_access
+from movienight.models import Movie, Round, RoundStatus, Vote, VoteType
+from movienight.schemas import VoteRequest, VoteResponse
 
 router = APIRouter(prefix="/movies", tags=["votes"])
 

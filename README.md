@@ -58,22 +58,50 @@
 
 ## Quickstart
 
-Requires Python 3.12.
+Requires Python 3.12+ (or Docker).
+
+**Try the demo in one command** (temporary SQLite DB, no `.env` needed):
+
+```bash
+uvx movienight-app demo
+```
+
+Open <http://localhost:8000> and log in as `demo_admin`, `alex`, `sam` or `robin` (a guest), all with the password `demo-password`.
+
+**Install from PyPI:**
+
+```bash
+uv tool install movienight-app        # or: pip install movienight-app
+```
+
+Create a `.env` file (see [`.env.example`](.env.example)), then start the server:
+
+```bash
+movienight serve --host 127.0.0.1 --port 8000
+```
+
+**Run with Docker Compose:**
 
 ```bash
 git clone https://github.com/nbomers/movienight.git
 cd movienight
-python -m venv .venv && source .venv/bin/activate   # or: conda create -n movienight python=3.12
+cp .env.example .env
+# Set SECRET_KEY and FIRST_ADMIN_PASSWORD in .env (TMDB_API_KEY is optional).
+docker compose up -d
+```
+
+**Local development:**
+
+```bash
+git clone https://github.com/nbomers/movienight.git
+cd movienight
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 cp .env.example .env
-# Set SECRET_KEY as described in .env.example. TMDB_API_KEY is optional.
-
-python -m scripts.seed_demo        # demo users, films and an active round
-uvicorn app.main:app --reload
+movienight seed-demo                  # optional: demo users, films and an active round
+movienight serve --reload
 ```
-
-Open <http://localhost:8000> and log in as `demo_admin`, `alex`, `sam` or `robin` (a guest), all with the password `demo-password`.
 
 Without demo data, the app creates the first admin from `FIRST_ADMIN_USERNAME` and `FIRST_ADMIN_PASSWORD` on first start, and refuses to start while no password is set. There is no default password.
 
@@ -111,9 +139,10 @@ Browser ──HTTPS──▶ Caddy ──▶ uvicorn / FastAPI ──▶ SQLite
                                     └──▶ TMDB API (search, details, trailers)
 ```
 
-`deploy/` contains examples:
+Deployment files:
 
-- [`deploy/movienight.service`](deploy/movienight.service): systemd unit that binds uvicorn to localhost and enables `--proxy-headers`, so the rate limit sees real client IPs
+- [`docker-compose.yml`](docker-compose.yml) + [`Dockerfile`](Dockerfile): non-root container with read-only root filesystem, `/health` check and a persistent `/data` volume for SQLite
+- [`deploy/movienight.service`](deploy/movienight.service): systemd unit that binds `movienight serve` to localhost and enables `--proxy-headers`, so the rate limit sees real client IPs
 - [`deploy/Caddyfile.example`](deploy/Caddyfile.example): reverse proxy with automatic HTTPS, plus a variant for use behind Cloudflare Tunnel
 
 Run a single uvicorn worker: the login rate limit is kept in memory.
@@ -160,4 +189,4 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## License
 
-[MIT](LICENSE). The bundled Inter font is licensed under the [SIL Open Font License](frontend/fonts/OFL.txt).
+[MIT](LICENSE). The bundled Inter font is licensed under the [SIL Open Font License](src/movienight/frontend/fonts/OFL.txt).
